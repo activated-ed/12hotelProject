@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Details</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+}
+
+.hotel-detail-container {
+  display: flex;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* LEFT SIDE */
+.left-side {
+  flex: 1;
+  position: relative;
+}
+
+.main-image {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.arrows {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.arrows button {
+  font-size: 22px;
+  padding: 10px 15px;
+  margin: 0 10px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+/* RIGHT SIDE */
+.right-side {
+  flex: 1;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  margin-left: 20px;
+
+  /* 🔑 FIX */
+  box-sizing: border-box;
+  overflow-y: auto;
+  max-height: 100%;
+}
+.right-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+.right-side h2 {
+  margin-top: 0;
+}
+
+.right-side p {
+  margin: 10px 0;
+}
+
+.right-side button {
+  padding: 10px 15px;
+  margin-top: 10px;
+  cursor: pointer;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.back-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  padding: 10px 15px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.rating-input .star {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.rating-input .star.selected {
+  color: gold;
+}
+.critical-rating {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.overall-score {
+  font-size: 36px;
+  font-weight: bold;
+  color: #0b7d5f;
+  margin: 10px 0;
+}
+
+.category {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 16px;
+}
+
+.label {
+  font-weight: 500;
+  flex: 1; /* Takes up available space on the left */
+}
+
+.score {
+  font-weight: bold;
+  color: #0b7d5f;
+  min-width: 70px;     /* Enough room for "10.0/10" */
+  text-align: right;   /* Keeps score + /10 aligned perfectly on the right */
+  white-space: nowrap; /* Prevents breaking */
+}
+
+.category span:first-child {
+  font-weight: 500;
+}
+
+.category span:last-child {
+  font-weight: bold;
+  color: #0b7d5f;
+  min-width: 60px;
+  text-align: right;
+}
+.single-review {
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.review-section {
+  margin-top: 25px;
+}
+.contact-section {
+  background: #f0f8f5;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 25px 0;
+  border-left: 5px solid #0b7d5f;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.contact-section h3 {
+  margin-top: 0;
+  color: #0b7d5f;
+  font-size: 20px;
+}
+
+.contact-section a:hover {
+  text-decoration: underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+<div class="hotel-detail-container">
+  <!-- LEFT -->
+  <div class="left-side">
+    <img id="mainImage" class="main-image" src="" alt="Hotel Image">
+    <!-- Arrows hidden since we have only one image for now -->
+    <div class="arrows" id="arrowControls" style="display: none;">
+      <button onclick="prevImage()">⬅</button>
+      <button onclick="nextImage()">➡</button>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-side">
+    <div class="right-content">
+
+    <h2 id="hotelName">Loading...</h2>
+    <p><strong>Rating:</strong> ⭐ <span id="hotelRating">-</span></p>
+    <p><strong>Description:</strong> <span id="hotelDescription">-</span></p>
+
+    <button onclick="showDirections()">Show Directions on Google Maps</button>
+        <!-- CONTACT SECTION -->
+        <!-- CONTACT SECTION (Temporary/Manual) -->
+    <div class="contact-section">
+      <h3>Contact Information</h3>
+      <p><strong>Phone:</strong> 
+        <a href="tel:+9779846353430" style="color: #0b7d5f; font-weight: bold; text-decoration: none;">
+          +977-9846353430
+        </a>
+      </p>
+      <p style="font-size: 15px; color: #555; margin-top: 8px;">
+        Click the number to call directly from your phone 📞
+      </p>
+    </div>
+    <!-- CRITICAL RATING SECTION -->
+<div class="critical-rating">
+  <h3>Critical Rating</h3>
+
+  <div class="overall-score">
+    <span id="overallScore">0</span>/50
+  </div>
+
+  <div class="category">
+    <span class="label">Cleanliness</span>
+    <span class="score"><span id="avgCleanliness">0</span>/10</span>
+  </div>
+  <div class="category">
+    <span class="label">Hotel Services</span>
+    <span class="score"><span id="avgService">0</span>/10</span>
+  </div>
+  <div class="category">
+    <span class="label">Rooms</span>
+    <span class="score"><span id="avgRooms">0</span>/10</span>
+  </div>
+  <div class="category">
+    <span class="label">Location & Accessibility</span>
+    <span class="score"><span id="avgLocation">0</span>/10</span>
+  </div>
+  <div class="category">
+    <span class="label">Value for Money</span>
+    <span class="score"><span id="avgValue">0</span>/10</span>
+  </div>
+</div>
+<hr>
+
+<div class="review-preview">
+  <h4>User Reviews</h4>
+  <div id="reviewPreview"></div>
+  <button onclick="toggleReviews()">View Reviews</button>
+</div>
+
+<div id="fullReviews" style="display:none;"></div>
+
+
+    <div class="review-section" >
+      <label><strong>Leave a review:</strong></label>
+      <textarea id="reviewText" rows="4" placeholder="Write your review..."></textarea>
+
+      <label><strong>Your Rating:</strong></label>
+      <div class="review-section">
+      <label><strong>Your Ratings (0–10):</strong></label>
+
+<input type="number" id="cleanliness" placeholder="Cleanliness (0-10)" min="0" max="10">
+<input type="number" id="service" placeholder="Hotel Services (0-10)" min="0" max="10">
+<input type="number" id="rooms" placeholder="Rooms (0-10)" min="0" max="10">
+<input type="number" id="location" placeholder="Location & Accessibility (0-10)" min="0" max="10">
+<input type="number" id="value" placeholder="Value for Money (0-10)" min="0" max="10">
+
+
+      <button onclick="submitReview()">Submit Review</button>
+    </div>
+  </div></div>
+</div>
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const hotelId = parseInt(urlParams.get('id'));
+
+if (!hotelId || isNaN(hotelId)) {
+    alert('Invalid or missing hotel ID!');
+    document.body.innerHTML = "<h1 style='text-align:center;margin-top:50px;'>Hotel not found.</h1>";
+}
+let hotel = null;
+let reviews = [];
+
+// Load hotel details from database
+async function loadHotel() {
+    try {
+        const response = await fetch(`get_hotel.php?id=${hotelId}`);
+        hotel = await response.json();
+
+        if (hotel.error) {
+            alert("Error: " + hotel.error);
+            document.getElementById("hotelName").innerText = "Hotel Not Found";
+            return;
+        }
+
+        document.getElementById("hotelName").innerText = hotel.hotel_name || "Unknown Hotel";
+
+        document.getElementById("hotelRating").innerText = 
+            hotel.rating ? parseFloat(hotel.rating).toFixed(1) : "No ratings yet";
+
+        document.getElementById("hotelDescription").innerText = 
+            hotel.description || "No description available.";
+
+        const mainImg = document.getElementById("mainImage");
+        if (hotel.image_url) {
+            mainImg.src = hotel.image_url;
+            mainImg.alt = hotel.hotel_name || "Hotel Image";
+        } else {
+            mainImg.src = "https://via.placeholder.com/800x600?text=No+Image";
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Failed to load hotel data.");
+        document.getElementById("hotelName").innerText = "Error Loading Hotel";
+    }
+}
+
+// Load reviews and calculate averages from database
+// Load reviews and calculate averages from database
+async function loadReviews() {
+    try {
+        const response = await fetch(`get_reviews.php?hotel_id=${hotelId}`);
+        const data = await response.json();
+
+        if (data.error) {
+            console.error(data.error);
+            return;
+        }
+
+        reviews = data.reviews || [];
+
+        document.getElementById("overallScore").innerText = data.overall || "0";
+        document.getElementById("avgCleanliness").innerText = data.averages.cleanliness || "0";
+        document.getElementById("avgService").innerText = data.averages.service || "0";
+        document.getElementById("avgRooms").innerText = data.averages.rooms || "0";
+        document.getElementById("avgLocation").innerText = data.averages.location || "0";
+        document.getElementById("avgValue").innerText = data.averages.value || "0";
+
+        renderReviews();
+    } catch (err) {
+        console.error("Failed to load reviews:", err);
+        alert("Failed to load reviews. Please check console.");
+    }
+}
+
+// Submit review to database
+async function submitReview() {
+    const reviewText = document.getElementById("reviewText").value.trim();
+
+    const cleanliness = parseInt(document.getElementById("cleanliness").value) || 0;
+    const service = parseInt(document.getElementById("service").value) || 0;
+    const rooms = parseInt(document.getElementById("rooms").value) || 0;
+    const location = parseInt(document.getElementById("location").value) || 0;
+    const value = parseInt(document.getElementById("value").value) || 0;
+
+    const ratings = [cleanliness, service, rooms, location, value];
+    const allValid = ratings.every(r => Number.isInteger(r) && r >= 0 && r <= 10);
+    const hasRating = ratings.some(r => r > 0);
+    const hasText = reviewText.length > 0;
+
+    if (!allValid) {
+        alert("Please enter valid numbers (0–10) for all rating fields.");
+        return;
+    }
+
+    if (!hasRating && !hasText) {
+        alert("Please provide at least one rating or write a review.");
+        return;
+    }
+
+    try {
+        const response = await fetch('submit_review.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                hotel_id: hotelId,
+                cleanliness,
+                service,
+                rooms,
+                location,
+                value,
+                review_text: reviewText
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert("Thank you! Your review has been submitted.");
+
+            document.getElementById("reviewText").value = "";
+            document.getElementById("cleanliness").value = "";
+            document.getElementById("service").value = "";
+            document.getElementById("rooms").value = "";
+            document.getElementById("location").value = "";
+            document.getElementById("value").value = "";
+
+            loadReviews();  // Refresh reviews and averages
+        } else {
+            alert("Error: " + (result.error || "Could not submit review"));
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Network error. Please try again.");
+    }
+}
+
+// Render reviews in preview and full view
+function renderReviews() {
+    const preview = document.getElementById("reviewPreview");
+    const full = document.getElementById("fullReviews");
+
+    preview.innerHTML = "";
+    full.innerHTML = "";
+
+    // Show up to 2 recent reviews in preview
+    reviews.slice(0, 2).forEach(r => {
+        const text = r.review_text || "<em>No text review</em>";
+        preview.innerHTML += `<div class="single-review"><p>${text}</p></div>`;
+    });
+
+    // Show all reviews in full section
+    reviews.forEach(r => {
+        const total = r.cleanliness + r.service + r.rooms + r.location + r.value;
+        const date = new Date(r.submitted_at).toLocaleDateString();
+        const text = r.review_text || "<em>No text review</em>";
+
+        full.innerHTML += `
+            <div class="single-review">
+                <strong>${total}/50</strong> — ${date}
+                <p>${text}</p>
+            </div>`;
+    });
+}
+
+// Toggle full reviews visibility
+function toggleReviews() {
+    const full = document.getElementById("fullReviews");
+    full.style.display = full.style.display === "none" ? "block" : "none";
+}
+
+// Show directions on Google Maps
+function showDirections() {
+    if (hotel && hotel.latitude && hotel.longitude) {
+        window.open(`https://www.google.com/maps?q=${hotel.latitude},${hotel.longitude}`, "_blank");
+    } else {
+        alert("Location not available.");
+    }
+}
+
+// Go back
+function goBack() {
+    window.history.back();
+}
+
+// Load everything when page opens
+loadHotel();
+loadReviews();
+</script>
+</body>
+</html>
